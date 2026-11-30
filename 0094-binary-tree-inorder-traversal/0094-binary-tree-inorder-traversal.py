@@ -5,16 +5,23 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def Inorder(self,root):
-        if root==None:
-            return 
-        self.Inorder(root.left)
-        self.ans.append(root.val)
-        self.Inorder(root.right)
-
-        
-    def inorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
-        self.ans=[]
-        self.Inorder(root)
-        return self.ans
+    def inorderTraversal(self, root: TreeNode | None) -> list[int]:
+        res=[]
+        curr=root
+        while curr:
+            if curr.left is None:
+                res.append(curr.val)
+                curr=curr.right
+            else:
+                ip=curr.left
+                while ip.right and ip.right!=curr:
+                    ip=ip.right
+                if ip.right is None:
+                    ip.right=curr
+                    curr=curr.left
+                else:
+                    ip.right=None
+                    res.append(curr.val)
+                    curr=curr.right
+        return res
         
