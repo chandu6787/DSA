@@ -7,15 +7,16 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
-        def helper(root,p,q):
-            if root==None or root==p or root==q:
-                return root
-            left=helper(root.left,p,q)
-            right=helper(root.right,p,q)
+        def helper(node,p,q):
+            if node==None or node==p or node==q:
+                return node
+            left=helper(node.left,p,q)
+            right=helper(node.right,p,q)
             if left==None:
                 return right
             elif right==None:
                 return left
             else:
-                return root
+                return node
         return helper(root,p,q)
+        
