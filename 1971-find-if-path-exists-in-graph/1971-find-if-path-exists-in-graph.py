@@ -1,25 +1,25 @@
-from collections import deque
 class Solution:
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
-        visited=[0]*n
+        if source==destination:
+            return True
         graph=[[] for i in range(n)]
-        for u,v in edges:
-            graph[u].append(v)
-            graph[v].append(u)
-        def bfs(visited,graph,node):
-            q=deque([node])
-            visited[node]=1
+        for i in range(len(edges)):
+            a=edges[i][0]
+            b=edges[i][1]
+            graph[a].append(b)
+            graph[b].append(a)
+        visited=[0]*(n)
+        def bfs(graph,visited,s):
+            q=deque([s])
             while q:
-                cnode=q.popleft()
-                for nbr in graph[cnode]:
-                    if not visited[nbr]:
-                        q.append(nbr)
-                        visited[nbr]=1
-        bfs(visited,graph,source)
+                n=len(q)
+                for i in range(n):
+                    node=q.popleft()
+                    for nbr in graph[node]:
+                        if visited[nbr]==0:
+                            visited[nbr]=1
+                            q.append(nbr)
+        bfs(graph,visited,source)
         if visited[destination]:
             return True
-        else:
-            return False
-
-
-        
+        return False
